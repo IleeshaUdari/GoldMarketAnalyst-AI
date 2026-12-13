@@ -28,8 +28,20 @@ st.markdown(
 
     .stApp {
         background: radial-gradient(circle at top right, #161b2e 0%, #0b0f19 55%, #070a12 100%);
-        color: #e5e7eb;
+        color: #f3f4f6;
         font-family: 'Inter', sans-serif;
+    }
+
+    /* Ensure all headings, labels, and sidebar text are crisp & visible */
+    h1, h2, h3, h4, h5, h6, p, label, .stMarkdown, [data-testid="stMetricLabel"], [data-testid="stMetricValue"] {
+        color: #f3f4f6 !important;
+    }
+    [data-testid="stSidebar"] {
+        background-color: #0d1220 !important;
+        border-right: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    [data-testid="stSidebar"] * {
+        color: #e5e7eb;
     }
 
     /* Hero Banner */
@@ -474,7 +486,7 @@ with tab1:
             height=330,
             margin=dict(l=25, r=25, t=30, b=20),
         )
-        st.plotly_chart(fig_gauge, use_container_width=True)
+        st.plotly_chart(fig_gauge, width="stretch")
 
     with col_right:
         st.subheader("Karat Purity Valuation (Per Gram)")
@@ -515,9 +527,9 @@ with tab1:
             height=330,
             margin=dict(l=10, r=10, t=30, b=20),
         )
-        st.plotly_chart(fig_bar, use_container_width=True)
+        st.plotly_chart(fig_bar, width="stretch")
 
-    st.dataframe(df_karat, use_container_width=True, hide_index=True)
+    st.dataframe(df_karat, width="stretch", hide_index=True)
 
 # --- TAB 2: AI Market Analyst ---
 with tab2:
